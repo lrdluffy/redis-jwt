@@ -50,4 +50,9 @@ public class User {
         this.email = email;
         this.password = password;
     }
+
+    @PrePersist
+    public void prePersist() {
+        isActive = true;
+    }
 }
