@@ -81,4 +81,13 @@ public class JwtUtils {
         }
         return false;
     }
+
+    public Date getExpirationDateFromJwtToken(String jwtToken) {
+        return Jwts.parser()
+                .verifyWith((SecretKey) key())
+                .build()
+                .parseSignedClaims(jwtToken)
+                .getPayload()
+                .getExpiration();
+    }
 }

@@ -1,5 +1,6 @@
 package com.strawhats.redisjwt.security.jwt;
 
+import com.strawhats.redisjwt.repository.RedisRepository;
 import com.strawhats.redisjwt.security.service.UserDetailsImpl;
 import com.strawhats.redisjwt.security.service.UserDetailsServiceImpl;
 import jakarta.servlet.FilterChain;
@@ -24,6 +25,7 @@ public class JwtFilter extends OncePerRequestFilter {
 
     private final JwtUtils jwtUtils;
     private final UserDetailsServiceImpl userDetailsService;
+    private final RedisRepository redisRepository;
 
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
@@ -32,6 +34,10 @@ public class JwtFilter extends OncePerRequestFilter {
             String jwtToken = jwtUtils.getJwtFromHeader(request);
             if (jwtToken != null && jwtUtils.validateJwtToken(jwtToken)) {
                 String userName = jwtUtils.getUsernameFromJwtToken(jwtToken);
+
+                if (redisRepository.isBlackListed(jwtToken)) {
+                    throw new ServletException("Token is invalidated");
+                }
 
                 UserDetailsImpl userDetails = (UserDetailsImpl) userDetailsService.loadUserByUsername(userName);
 

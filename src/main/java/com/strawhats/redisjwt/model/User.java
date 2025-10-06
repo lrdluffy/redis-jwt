@@ -31,7 +31,7 @@ public class User {
     @Column(nullable = false, length = 63)
     private String email;
 
-    @Column(nullable = false, length = 31)
+    @Column(nullable = false, length = 127)
     private String password;
 
     @ManyToMany(fetch = FetchType.LAZY)

@@ -13,4 +13,6 @@ public interface AuthService {
     UserDto signUp(RegisterRequest registerRequest);
 
     LoginResponse login(LoginRequest loginRequest);
+
+    void logout(String jwtToken);
 }
